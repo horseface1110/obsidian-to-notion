@@ -729,6 +729,15 @@ class ObsidianToNotionMigrator:
                 i += lines_consumed
                 continue
             
+            # Handle divider
+            if line in ["---", "***", "___"]:
+                blocks.append({
+                    "type": "divider",
+                    "divider": {}
+                })
+                i += 1
+                continue
+
             # Handle headings
             if line.startswith('#'):
                 blocks.append(self._create_heading_block(line))
